@@ -3,6 +3,7 @@ import { X, Trash2 } from "lucide-react";
 import {
   formatPrice,
   getProductImage,
+  getVariationDisplayImage,
   getVariationImage,
   PRODUCT_IMAGE_COMPACT_PLACEHOLDER,
   PRODUCT_IMAGE_PLACEHOLDER,
@@ -33,17 +34,20 @@ function getSelectedProductFields(
   colorFiltered?: boolean,
 ) {
   if (shouldUseVariationData(product, colorFiltered)) {
-    const exportImages = Array.isArray(variation.images?.[0])
-      ? (variation.images[0] as string[])
-      : variation.images?.length
-        ? variation.images
-        : product.gallery;
+    const image = getVariationDisplayImage(product, variation);
+    // Sem imagem (ex.: images: [""]), exporta a mesma imagem exibida — senão o
+    // export cai na imagem principal do produto.
+    const exportImages = !getVariationImage(variation)
+      ? [image]
+      : Array.isArray(variation.images?.[0])
+        ? (variation.images[0] as string[])
+        : variation.images;
 
     return {
       name: variation.name || product.name,
       code: variation.product_cod,
       price: variation.price ?? product.price,
-      image: getVariationImage(variation) || getProductImage(product),
+      image,
       stock: variation.stock ?? 0,
       exportImages,
     };

@@ -19,7 +19,7 @@ import {
   getVariationDifference,
   getAllProductVariations,
   getProductVariationCount,
-  getVariationImage,
+  getVariationDisplayImage,
   isSameProductVariation,
   cn,
 } from "~/lib/utils";
@@ -244,7 +244,9 @@ export function ProductDetails({
 
   const handleVariationHover = (variation: Variation | null) => {
     setHoveredVariation(variation);
-    onCarouselPreviewImage?.(variation ? getVariationImage(variation) : null);
+    onCarouselPreviewImage?.(
+      variation ? getVariationDisplayImage(product, variation) : null,
+    );
   };
 
   const hasProductDimensions =
