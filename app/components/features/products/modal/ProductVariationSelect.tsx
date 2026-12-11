@@ -5,10 +5,9 @@ import {
   cn,
   getAllProductVariations,
   getProductColorSelectOptions,
-  getProductImage,
   getProductVariationCount,
   getVariationDifference,
-  getVariationImage,
+  getVariationDisplayImage,
   normalizeImageUrl,
   PRODUCT_IMAGE_COMPACT_PLACEHOLDER,
   PRODUCT_IMAGE_PLACEHOLDER,
@@ -70,7 +69,7 @@ function getVariationOptionImage(
   option: VariationSelectOption,
   product: Product,
 ) {
-  return getVariationImage(option.variation) || getProductImage(product);
+  return getVariationDisplayImage(product, option.variation);
 }
 
 function normalizeCompactImageUrl(imageUrl?: string | null) {

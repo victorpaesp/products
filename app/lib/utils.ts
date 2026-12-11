@@ -536,6 +536,25 @@ export const getVariationImage = (variation: {
 };
 
 /**
+ * Imagem de exibição de uma variação. Variação real sem imagem mostra o
+ * placeholder (nunca a imagem principal do produto, que pode ser de outra cor).
+ * Só a variação sintética (produto sem variações) herda a imagem do produto.
+ */
+export const getVariationDisplayImage = (
+  product: {
+    image: string;
+    gallery?: string[];
+    variations?: unknown[];
+    selected_variation?: unknown;
+  },
+  variation: { images?: Array<string | string[]> },
+): string =>
+  getVariationImage(variation) ??
+  (getProductVariationCount(product) > 0
+    ? PRODUCT_IMAGE_PLACEHOLDER
+    : getProductImage(product));
+
+/**
  * Monta as imagens do carrossel do produto. Com selected_variation, move a
  * imagem da variação para a primeira posição se já estiver na lista.
  */
@@ -549,7 +568,7 @@ export const getProductCarouselImages = (product: {
   if (!selected) return base;
 
   const variationImage = getVariationImage(selected);
-  if (!variationImage) return base;
+  if (!variationImage) return [PRODUCT_IMAGE_PLACEHOLDER, ...base];
 
   const normalized = base.map((url) => normalizeImageUrl(url));
   const priority = normalizeImageUrl(variationImage);
@@ -577,6 +596,7 @@ export const getProductCardImage = (
       const variationImage = getVariationImage(variation);
       if (variationImage) return variationImage;
     }
+    return PRODUCT_IMAGE_PLACEHOLDER;
   }
 
   return getProductImage(product);
